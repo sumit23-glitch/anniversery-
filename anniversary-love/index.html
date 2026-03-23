@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sumit❤️ Tanisha </title>
+        <style> 
+            body{
+                margin:0;
+                font-family:'Segoe UI', sans-serif;
+                background:black;
+                color:white;
+                text-align:center;
+            }
+            h1,h2,p{
+                text-shadow:0 0 10px rgba(255,77,109,0.8),
+                0 0 20px rgba(255,77,109,0.6),
+                0 0 30px rgba(255,77,109,0.4);
+            }
+            .hero{
+                height:100vh;
+                display:flex;
+                flex-direction:column;
+                justify-content:center;
+                background-size:cover;
+                background-position:center;
+                position:relative;
+            }
+            .hero*{
+                position:relative;
+            }
+            button{
+                padding:12px 18px;
+                font-size:16px;
+                border-radius:10px;
+                border:none;
+                background:#ff4d6d;
+                color:white;
+                box-shadow:0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+                transition:0.3s;
+            }
+            button:hover{
+                box-shadow:0 0 20px #ff1e4d,0 0 40px #ff1e4d;
+            }
+            #typeText{
+                border-right:2px solid white;
+                display:inline-block;
+                white-space:pre-line;
+            }
+            .gallery img{
+                width:90%;
+                max-width:250px;
+                margin:10px;
+                border-radius:15px;
+                box-shadow:0 0 15px rgba(255,77,109,0.6);
+            }
+            .heart{
+                position:fixed;
+                color:#ff4d6d;
+                animation:float 6s linear infinite;
+                text-shadow:0 0 10px #ff4d6d,0 0 20px #ff4d6d;
+            }
+            @keyframes float{
+                from{transform:translateY(100vh);}
+                to{transform:translateY(-10vh);}
+            }
+            #surpriseScreen{
+                position:fixed;
+                top:0;
+                left:0;
+                width:100%;
+                height:100%;
+                background:bloack;
+                display:none;
+                justify-content:center;
+                align-items:center;
+                flex-direction:column;
+                z-index:999;
+            }
+        </style>
+    </head>
+    <body>
+<audio autoplay loop>   
+    <source src="WhatsApp Audio 2026-03-23 at 7.24.22 PM.mpeg" type="audio/mpeg">
+</audio>
+<section class="hero" id="hero">
+    <h1>Sumit❤️ Tanisha</h1>
+    <p>Happy 6th Anniversery my Love!</p>
+    <div id="together"> </div>
+</section>
+<section>
+    <h2>Why I Love You</h2>
+    <button onclick="showlove()">Click Here
+
+    </button>
+    </section>
+    <section class="gallery">
+        <h2>Our Memories</h2>
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="WhatsApp Image 2026-03-23 at 7.21.46 PM.jpeg">
+    </section>
+    <section>   
+        <h2>One Last Thing</h2>
+        <button onclick="showSurprise()">Click for a Surprise</button>
+    </section>
+    <div id="surpriseScreen">
+        <h1>Tanisha</h1>
+        <p style="font-size:1.5em;">I love you more than words can say!</p>
+        <p style="font-size:1.3em;">You are the most amazing person I have ever met.</p>
+        </div>
+
+<script>
+    const images=["photo1.jpg","photo2.jpg","photo3.jpg","WhatsApp Image 2026-03-23 at 7.21.46 PM.jpeg","WhatsApp Image 2026-03-23 at 7.22.01 PM.jpeg","WhatsApp Image 2026-03-23 at 7.22.17 PM.jpeg"];
+    let index=0;
+    function changeBackground(){
+        document.getElementById("hero").style.backgroundImage=`url(${images[index]})`;
+        index=(index+1)%images.length;
+    }
+    setInterval(changeBackground,3000);
+    changeBackground();
+    const message=`To my dearest Tanisha, From the day we met on 24 March 2020, you have filled my life with love and happiness. Every moment with you is a treasure, and I am grateful for every laugh, every hug, and every shared dream. You are my best friend, my confidant, and the love of my life. Happy 6th Anniversary, my love! Here's to many more years of love and happiness together. I love you more than words can express!
+    -Yours always, Sumit❤️`;
+    let i=0;
+    function typeWriter(){
+        if(i<message.length){
+            document.getElementById("typeText").innerHTML+=message.charAt(i);
+            i++;
+            setTimeout(typeWriter,50);
+        }
+    }
+    typeWriter();
+    const loveList=[
+        "Your smile brightens my day.",
+        "You complete me in every way.",
+        "I love the way you laugh.",
+        "I love your eyes, they are so beautiful.",
+        "I am lucky to have you in my life.",
+        "You are my forever and always.",
+        "I love the way you support me.",
+        "You make me a better person.",
+        "I love the way you care for me.",
+        "I love the way you are always there for me."
+];
+function showlove(){
+    const msg=loveList[Math.floor(Math.random()*loveList.length)];
+    document.getElementById("loveMsg").innerText=msg;
+}
+const startTime=new Date("March 24, 2020 00:00:00").getTime();
+setInterval(()=>{
+    const now=new Date();
+    const diff=now-startTime;
+    const days=Math.floor(diff/(1000*60*60*24));
+    const years=Math.floor(days/365);
+    document.getElementById("together").innerText=`Together for ${years} years and ${days%365} days`;
+},1000);
+function showSurprise(){
+    document.getElementById("surpriseScreen").style.display="flex";
+}
+setInterval(()=>{
+    const heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerText="Tanisha❤️";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);},400);
+    </script>
+
+</body>
+</html>
